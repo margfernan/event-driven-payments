@@ -1,0 +1,28 @@
+https://manishankarjaiswal.medium.com/installing-and-running-apache-kafka-on-windows-a-step-by-step-guide-part-1-7e957942e841
+
+Path kafka: C:\utils\kafka_2.12-3.9.1
+Path Kafdrop: c:\utils\kafdrop-4.1.0.jar
+
+1) Start zookeeper
+C:\utils\kafka_2.12-3.9.1\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
+
+2) Start kafka server
+C:\utils\kafka_2.12-3.9.1\bin\windows\kafka-server-start.bat .\config\server.properties
+
+if wmic error happens:
+Método 2: Usando PowerShell (Administrador)
+Abre PowerShell como administrador: Busca "PowerShell" en el menú Inicio, haz clic derecho y selecciona Ejecutar como administrador.
+Verifica la disponibilidad: Ejecuta el comando get-windowscapability -online | where-object{$_.Name -like "*WMIC*"}.
+Instala WMIC: Ejecuta add-WindowsCapability -online -name WMIC.
+Verifica la instalación: El proceso mostrará Online : True y RestartNeeded : False (o True si necesitas reiniciar). 
+
+Then, again:
+C:\utils\kafka_2.12-3.9.1\bin\windows\kafka-server-start.bat .\config\server.properties
+
+3) start Kafdrop
+java -jar kafdrop-4.1.0.jar --kafka.brokerConnect=localhost:9092
+
+http://localhost:9000/
+
+4) create topic
+kafka-topics.bat --create --topic payments.requested --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1

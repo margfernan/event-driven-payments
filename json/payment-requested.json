@@ -1,0 +1,7 @@
+{
+"paymentId": "uuid",
+"amount": 120.50,
+"currency": "USD",
+"source": "VIRTUAL_CARD",
+"status": "REQUESTED"
+}
